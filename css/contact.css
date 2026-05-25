@@ -1,0 +1,76 @@
+.contact-hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    padding-top: 5vh;
+}
+
+.contact-container {
+    max-width: 700px;
+    width: 100%;
+}
+
+.accent {
+    color: var(--primary-color);
+    text-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+.contact-form {
+    margin-top: 3rem;
+    display: grid;
+    gap: 1.5rem;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 2.5rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-family: var(--bold);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary-color);
+}
+
+.form-group input,
+.form-group textarea {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.8rem 1rem;
+    color: var(--text-color);
+    font-family: var(--medium);
+    font-size: 1rem;
+    border-radius: 0.4rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(230, 232, 235, 0.3);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+}
+
+.contact-form button {
+    justify-self: start;
+    margin-top: 1rem;
+    background: var(--primary-color);
+    color: var(--background-color);
+    font-family: var(--bold);
+    text-transform: uppercase;
+}
