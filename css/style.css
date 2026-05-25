@@ -1,19 +1,19 @@
 /* FONT FAMILIES VIA FONT FACE */
 @font-face {
   font-family: "Gilroy-Bold";
-  src: url("../Media/Fonts/Gilroy-Bold.ttf") format("truetype");
+  src: url("Fonts/Gilroy-Bold.ttf") format("truetype");
 }
 @font-face {
   font-family: "Gilroy-SemiBold";
-  src: url("../Media/Fonts/Gilroy-SemiBold.ttf") format("truetype");
+  src: url("Fonts/Gilroy-SemiBold.ttf") format("truetype");
 }
 @font-face {
   font-family: "Gilroy-ExtraBold";
-  src: url("../Media/Fonts/Gilroy-ExtraBold.ttf") format("truetype");
+  src: url("Fonts/Gilroy-ExtraBold.ttf") format("truetype");
 }
 @font-face {
   font-family: "Gilroy-Medium";
-  src: url("../Media/Fonts/Gilroy-Medium.ttf") format("truetype");
+  src: url("Fonts/Gilroy-Medium.ttf") format("truetype");
 }
 /* CSS BOILERPLATE */
 * {
