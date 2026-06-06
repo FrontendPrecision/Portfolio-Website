@@ -9,53 +9,11 @@
   </head>
   <body>
         <noscript>This site works best with JavaScript enabled.</noscript>
-          <aside class="aura-announcement-bar" id="announcementBar" role="region" aria-label="Site announcements" data-component="announcements">
-            <section>
-              <!-- <h2 hidden id="announcement-heading">Announcements</h2> -->
-              <ul>
-                <li>
-                  <article>
-                    <p>
-                      <span class="tagline">Architecting high-concurrency distributed systems with Python.</span>
-                      <span class="tagline">Backend Engineer specializing in API performance & security.</span>
-                      <span class="tagline">Optimizing data pipelines and microservices. See My Work.</span>
-                      <span class="tagline">FastAPI, Django & Cloud Architecture specialist. Let's build.</span>
-                      <span class="tagline">Writing clean, PEP 8 compliant, scalable code. Hire Me.</span>
-                    </p>
-                  </article>
-                </li>
-              </ul>
-            </section>
-          </aside>
+          <!-- Announcement bar injected by JS -->
+          <div id="announcement-bar-root"></div>
     <div class="layer-mid" data-depth="0.6">
-      <header>
-        <nav aria-label="Primary Navigation">
-          <!-- Logo / Identity -->
-          <div class="logo">
-            <a href="" aria-label="Homepage" class="a1">
-              <h4>TAYYAB</h4>
-            </a>
-          </div>
-          <!-- Hamburger Menu Toggle -->
-          <button class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-          <!-- Navigation Links -->
-          <ul>
-            <li><a href="index.html" class="active" tabindex="0">Home</a></li>
-            <li><a href="#About" class="active" tabindex="0">About</a></li>
-            <li><a href="#Skills" class="active" tabindex="0">Skills</a></li>
-            <li><a href="#Projects" class="active" tabindex="0">Work</a></li>
-            <li><a href="#Philosophy" class="active" tabindex="0">Philosophy</a></li>
-          </ul>
-          <!-- Primary Actions -->
-          <div class="nav-cta">
-            <a href="contact.html" id="contact" tabindex="0"> Get in Touch </a>
-          </div>
-        </nav>
-      </header>
+      <!-- Navigation injected by JS -->
+      <div id="nav-root"></div>
       <main>
         <!-- MAIN SECTION -->
         <section class="chapter" id="Hero" data-chapter="1" data-component="hero-section" tabindex="0">
@@ -282,83 +240,8 @@
           <a href="contact.html"> Contact Me </a>
         </div>
       </aside>
-      <!-- FOOTER SECTION -->
-      <footer class="portfolio-footer">
-        <div class="footer-about">
-          <!-- ABOUT AURA.JS -->
-          <h2>About Aura.js</h2>
-          <p>
-            Aura.js is a lightweight, dependency-free Javascript library (~12KB)
-            for building 2D and 3D interactive experiences together in one
-            element at a time. It support gyro/device control, voice commands,
-            e-commerce automation, WebGL/WebGPU, parallax triggers, auto-hover
-            effects, mood detection, timeline systems. Open-source and MIT
-            licensed, Aura.js guarantees 60FPS performance on all devices.
-          </p>
-          <p>
-            <!-- LAUNCH ANNOUCEMENT-->
-            <strong>
-              <mark>
-              Aura.js is under development - we launch this library next year,
-              2028. Stay connected with me for more details.
-              </mark>
-            </strong>
-          </p>
-        </div>
-        <!-- FOOTER LINKS -->
-        <div class="footer-links">
-          <h2>Quick Links</h2>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="#About">About</a></li>
-            <li><a href="#Skills">Skills</a></li>
-            <li><a href="#Projects">Projects</a></li>
-            <li><a href="#Philosophy">Philosophy</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-        <!-- FOOTER CONTACT -->
-        <div class="footer-contact">
-          <h2>Contact</h2>
-          <address>
-            Email:
-            <a href="mailto:frontendpreciison@gmail.com"> <wbr>frontendpreciison</wbr>@gmail.com
-            </a>
-            <p>Phone : +92-327-4257818</p>
-          </address>
-          <!-- SOCIAL LINKS -->
-          <div class="social-links">
-            <a
-              href="#"target="_blank"
-              rel="noopener"
-              >Github</a
-            >
-            <a
-              href="#"
-              target="_blank"
-              rel="noopener"
-              >LinkedIn</a
-            >
-            <a
-              href="#"
-              target="_blank"
-              rel="noopener"
-              >X</a
-            >
-          </div>
-        </div>
-        <!-- FOOTER LEGAL -->
-        <div class="footer-legal">
-          <p>&copy; 2026 Tayyab, All Rights Reserved.</p>
-          <p>
-            <!-- PRIVACY POLICY -->
-            <a href="privacy.html"> Privacy Policy </a>
-            |
-            <!-- TERMS & CONDITIONS -->
-            <a href="terms.html"> Terms & Conditions </a>
-          </p>
-        </div>
-      </footer>
+      <!-- Footer injected by JS -->
+      <div id="footer-root"></div>
     </div>
     <!-- FOREGROUND LAYER -->
     <div class="layer-foreground" data-depth="1">
@@ -369,6 +252,21 @@
     </div>
     <!-- COSMIC BACKGROUND CANVAS -->
     <canvas id="cosmicCanvas"></canvas>
+    <!-- SHARED UTILITIES -->
+    <script src="shared/components.js"></script>
+    <script src="shared/utils.js"></script>
+    <script>
+      // Inject shared components
+      document.getElementById('announcement-bar-root').innerHTML = SharedComponents.renderAnnouncementBar([
+        'Architecting high-concurrency distributed systems with Python.',
+        'Backend Engineer specializing in API performance &amp; security.',
+        'Optimizing data pipelines and microservices. See My Work.',
+        'FastAPI, Django &amp; Cloud Architecture specialist. Let\'s build.',
+        'Writing clean, PEP 8 compliant, scalable code. Hire Me.',
+      ]);
+      document.getElementById('nav-root').innerHTML = SharedComponents.renderNav({ activePage: 'home', showCta: true });
+      document.getElementById('footer-root').innerHTML = SharedComponents.renderFooter();
+    </script>
     <!-- SCRIPT -->
     <script src="script.js"></script>
   </body>

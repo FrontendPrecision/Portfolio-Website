@@ -1,14 +1,25 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const bar = document.querySelector('[data-component="announcements"]');
-  if (bar) {
+/**
+ * Shared utility functions extracted from script.js to eliminate
+ * duplicated initialization logic across pages.
+ */
+
+const SiteUtils = (() => {
+
+  /** Initialise the announcement-bar tagline rotation. */
+  function initAnnouncementBar() {
+    const bar = document.querySelector('[data-component="announcements"]');
+    if (!bar) return;
+
     const taglines = bar.querySelectorAll('.tagline');
+    if (taglines.length === 0) return;
+
     let currentIndex = 0;
     let intervalId = null;
     const displayTime = 5000;
     const fadeTime = 1000;
 
     function showNext() {
-      if (taglines.length <= 1) return; // Don't rotate if there's only one announcement
+      if (taglines.length <= 1) return;
       taglines[currentIndex].classList.remove('active');
       currentIndex = (currentIndex + 1) % taglines.length;
       setTimeout(() => {
@@ -26,27 +37,23 @@ document.addEventListener('DOMContentLoaded', () => {
       clearInterval(intervalId);
     }
 
-    if (taglines.length > 0) {
-      // Show the first announcement immediately
-      taglines[0].classList.add('active');
-      
-      if (taglines.length > 1) {
-        startRotation();
-        bar.addEventListener('mouseenter', stopRotation);
-        bar.addEventListener('mouseleave', startRotation);
-      }
+    taglines[0].classList.add('active');
+    if (taglines.length > 1) {
+      startRotation();
+      bar.addEventListener('mouseenter', stopRotation);
+      bar.addEventListener('mouseleave', startRotation);
     }
   }
 
-  // Hamburger Menu Logic
-  const menuToggle = document.querySelector('.menu-toggle');
-  const navLinks = document.querySelector('header nav ul');
-  
-  if (menuToggle && navLinks) {
+  /** Initialise the mobile hamburger menu toggle. */
+  function initMobileMenu() {
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('header nav ul');
+    if (!menuToggle || !navLinks) return;
+
     menuToggle.addEventListener('click', () => {
       const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
       menuToggle.setAttribute('aria-expanded', !isExpanded);
-      
       menuToggle.classList.toggle('active');
       navLinks.classList.toggle('active');
     });
@@ -60,30 +67,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Contact Form Submission Feedback Animation
-  const contactForm = document.querySelector('.contact-form');
-  if (contactForm) {
+  /** Initialise the contact-form submit animation. */
+  function initContactForm() {
+    const contactForm = document.querySelector('.contact-form');
+    if (!contactForm) return;
+
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const submitBtn = contactForm.querySelector('.submit-btn');
       const originalText = submitBtn.textContent;
 
-      // Step 1: Loading State
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending...';
       submitBtn.style.cursor = 'wait';
       submitBtn.style.opacity = '0.7';
 
-      // Simulate a backend delay (e.g., API call)
       setTimeout(() => {
-        // Step 2: Success State
         submitBtn.textContent = 'Message Sent! ✨';
         submitBtn.style.background = 'var(--secondary-color)';
         submitBtn.style.color = '#fff';
         submitBtn.style.opacity = '1';
         contactForm.reset();
 
-        // Step 3: Revert to original state after 4 seconds
         setTimeout(() => {
           submitBtn.disabled = false;
           submitBtn.textContent = originalText;
@@ -94,52 +99,67 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 1500);
     });
   }
-});
-// BUTTON INTERACTIVITY
-document.querySelectorAll('.interactive-btn').forEach(btn =>{
-    btn.addEventListener('click', e =>{
-        btn.classList.add('clicked');
-        setTimeout(() => btn.classList.remove('clicked'),200);
+
+  /** Initialise the magnetic hover effect on `.active` links. */
+  function initMagneticLinks() {
+    document.querySelectorAll('.active').forEach(link => {
+      link.addEventListener('mousemove', e => {
+        const rect = link.getBoundingClientRect();
+        const dx = e.clientX - (rect.left + rect.width / 2);
+        const dy = e.clientY - (rect.top + rect.height / 2);
+        link.style.transform = `translate(${dx * 0.05}px, ${dy * 0.05}px) scale(1.05)`;
+      });
+
+      link.addEventListener('mouseleave', () => {
+        link.style.transform = 'translate(0, 0) scale(1)';
+      });
     });
-});
-const interactiveLinks = document.querySelectorAll('.active');
-
-interactiveLinks.forEach(link => {
-  link.addEventListener('mousemove', e => {
-    const rect = link.getBoundingClientRect();
-    const dx = e.clientX - (rect.left + rect.width/2);
-    const dy = e.clientY - (rect.top + rect.height/2);
-    link.style.transform = `translate(${dx*0.05}px, ${dy*0.05}px) scale(1.05)`;
-  });
-
-  link.addEventListener('mouseleave', () => {
-    link.style.transform = `translate(0, 0) scale(1)`;
-  });
-});
-// FADE IN ANIMATION FOR H1
-const targets = document.querySelectorAll('h1');
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
-  });
-}, { threshold: 0.1 });
-
-targets.forEach(t => observer.observe(t));
-let ticking = false;
-
-window.addEventListener('scroll', () => {
-  if (!ticking) {
-    window.requestAnimationFrame(() => {
-      // perform scroll-related updates
-      ticking = false;
-    });
-    ticking = true;
   }
-});
-// PARTICLES BACKGROUND 
-const canvas = document.getElementById('cosmicCanvas');
+
+  /** Initialise click feedback on `.interactive-btn` elements. */
+  function initInteractiveButtons() {
+    document.querySelectorAll('.interactive-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.add('clicked');
+        setTimeout(() => btn.classList.remove('clicked'), 200);
+      });
+    });
+  }
+
+  /** Initialise the IntersectionObserver-based fade-in for `<h1>` tags. */
+  function initScrollReveal() {
+    const targets = document.querySelectorAll('h1');
+    if (targets.length === 0) return;
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    targets.forEach(t => observer.observe(t));
+  }
+
+  /** Initialise the rAF-throttled scroll handler. */
+  function initScrollThrottle() {
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+  }
+
+  /** Initialise the cosmic particle canvas background. */
+  function initCosmicCanvas() {
+    const canvas = document.getElementById('cosmicCanvas');
+    if (!canvas) return;
+
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
@@ -155,7 +175,7 @@ const canvas = document.getElementById('cosmicCanvas');
       mouse.y = e.y;
     });
 
-    // 1. Stars (Twinkling)
+    // Stars
     const stars = [];
     for (let i = 0; i < 300; i++) {
       stars.push({
@@ -166,7 +186,8 @@ const canvas = document.getElementById('cosmicCanvas');
         twinkleSpeed: Math.random() * 0.02 + 0.01
       });
     }
-    // 2. Nebula Clouds (Slow Moving Colored Blobs)
+
+    // Nebula Clouds
     const nebulae = [];
     for (let i = 0; i < 8; i++) {
       nebulae.push({
@@ -179,7 +200,7 @@ const canvas = document.getElementById('cosmicCanvas');
       });
     }
 
-    // 3. Shooting Stars (Occasional Streaks)
+    // Shooting Stars
     const shootingStars = [];
     setInterval(() => {
       shootingStars.push({
@@ -191,12 +212,13 @@ const canvas = document.getElementById('cosmicCanvas');
       });
     }, 3000);
 
-    // 4. Mouse Trail Particles (Interactive)
+    // Mouse Trail
     const trailParticles = [];
 
     function animate() {
-      ctx.fillStyle = 'rgba(0,0,0,0.05)'; // Trail fade
+      ctx.fillStyle = 'rgba(0,0,0,0.05)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
+
       stars.forEach(star => {
         star.opacity += star.twinkleSpeed;
         if (star.opacity > 1 || star.opacity < 0.2) star.twinkleSpeed *= -1;
@@ -206,7 +228,6 @@ const canvas = document.getElementById('cosmicCanvas');
         ctx.fill();
       });
 
-      // Nebula Clouds
       nebulae.forEach(nebula => {
         nebula.x += nebula.speedX;
         nebula.y += nebula.speedY;
@@ -224,7 +245,6 @@ const canvas = document.getElementById('cosmicCanvas');
         ctx.fill();
       });
 
-      // Shooting Stars
       shootingStars.forEach((star, index) => {
         star.y += star.speed;
         star.opacity -= 0.02;
@@ -237,14 +257,13 @@ const canvas = document.getElementById('cosmicCanvas');
         if (star.opacity <= 0) shootingStars.splice(index, 1);
       });
 
-      // Mouse Trail
       if (mouse.x && mouse.y) {
         trailParticles.push({
           x: mouse.x,
           y: mouse.y,
           radius: Math.random() * 4 + 2,
           opacity: 1,
-          color: `hsl(${Math.random() * 60 + 180}, 100%, 70%)` // Cyan-purple range
+          color: `hsl(${Math.random() * 60 + 180}, 100%, 70%)`
         });
       }
 
@@ -261,10 +280,44 @@ const canvas = document.getElementById('cosmicCanvas');
       requestAnimationFrame(animate);
     }
     animate();
-    // LINKING BUTTON VIA JAVASCRIPT
-const newTabLink = document.getElementById('newTabLink');
-if (newTabLink) {
-  newTabLink.onclick = () => {
-    window.open("https://auranative.github.io/Library/index.html", "_blank");
+  }
+
+  /** Initialise the Aura.js external link button. */
+  function initExternalLinks() {
+    const newTabLink = document.getElementById('newTabLink');
+    if (newTabLink) {
+      newTabLink.onclick = () => {
+        window.open('https://auranative.github.io/Library/index.html', '_blank');
+      };
+    }
+  }
+
+  /**
+   * Convenience: initialise all common page features at once.
+   * Call after DOMContentLoaded.
+   */
+  function initAll() {
+    initAnnouncementBar();
+    initMobileMenu();
+    initContactForm();
+    initInteractiveButtons();
+    initMagneticLinks();
+    initScrollReveal();
+    initScrollThrottle();
+    initCosmicCanvas();
+    initExternalLinks();
+  }
+
+  return {
+    initAnnouncementBar,
+    initMobileMenu,
+    initContactForm,
+    initMagneticLinks,
+    initInteractiveButtons,
+    initScrollReveal,
+    initScrollThrottle,
+    initCosmicCanvas,
+    initExternalLinks,
+    initAll,
   };
-}
+})();

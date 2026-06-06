@@ -66,11 +66,8 @@
     box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
 }
 
-.contact-form button {
+/* Layout-only overrides; base button styles live in .submit-btn (style.css) */
+.contact-form .submit-btn {
     justify-self: start;
     margin-top: 1rem;
-    background: var(--primary-color);
-    color: var(--background-color);
-    font-family: var(--bold);
-    text-transform: uppercase;
 }

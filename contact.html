@@ -9,27 +9,8 @@
   </head>
   <body>
     <div class="layer-mid">
-      <header>
-        <nav aria-label="Primary Navigation">
-          <div class="logo">
-            <a href="index.html" aria-label="Homepage" class="a1">
-              <h4>TAYYAB</h4>
-            </a>
-          </div>
-          <button class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#Projects">Work</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="privacy.html">Privacy Policy</a></li>
-            <li><a href="terms.html">Terms & Conditions</a></li>
-          </ul>
-        </nav>
-      </header>
+      <!-- Navigation injected by JS -->
+      <div id="nav-root"></div>
 
       <main>
         <section class="contact-hero">
@@ -60,6 +41,12 @@
       </main>
     </div>
     <canvas id="cosmicCanvas"></canvas>
+    <!-- SHARED UTILITIES -->
+    <script src="shared/components.js"></script>
+    <script src="shared/utils.js"></script>
+    <script>
+      document.getElementById('nav-root').innerHTML = SharedComponents.renderNav({ activePage: 'contact' });
+    </script>
     <script src="script.js"></script>
   </body>
 </html>
