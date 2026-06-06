@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';" />
     <title>Tayyab - Portfolio</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="shortcut icon" href="" type="image/x-icon">
@@ -61,11 +64,11 @@
         <section class="chapter" id="Hero" data-chapter="1" data-component="hero-section" tabindex="0">
           <header class="hero-header">
             <!-- HERO HEADING-->
-            <h1 contenteditable="true">Building robust, performance-driven backend systems</h1>
+            <h1>Building robust, performance-driven backend systems</h1>
           </header>
           <div class="chapter-content">
             <!-- HERO DESCRIPTION-->
-            <p contenteditable="true">
+            <p>
               I am a Python developer focused on crafting clean architecture,
               high-performance APIs, and scalable backend systems for clients and
               agencies.
@@ -82,7 +85,7 @@
           <!-- ABOUT HEADING -->
           <h2>About Me</h2>
           <!-- ABOUT DESCRIPTION -->
-          <p class="neon-flicker" contenteditable="true">
+          <p class="neon-flicker">
             I am Tayyab, a Python developer specializing in backend engineering and 
             scalable server-side solutions. I focus on clean architecture, 
             RESTful API design, and building efficient systems for clients and agencies.
@@ -90,8 +93,8 @@
             Years of experiences: <data value="5">Five</data>
           </p>
           <!-- ABOUT DETAILS -->
-          <article class="about-details" draggable="true">
-            <h3 contenteditable="true">Skills & Expertise</h3>
+          <article class="about-details">
+            <h3>Skills & Expertise</h3>
             <ul>
               <li>Python 3 (<abbr title="Python Enhancement Proposals">PEP 8</abbr>), <abbr title="Structured Query Language">SQL</abbr>, NoSQL</li>
               <li><abbr title="Application Programming Interface">API</abbr> Design & Development</li>
@@ -114,22 +117,22 @@
           <!-- SKILLS HEADING -->
           <h2>Skills</h2>
           <!-- SKILLS DESCRIPTION -->
-          <p class="neon-flicker" contenteditable="true">
+          <p class="neon-flicker">
             I leverage a wide range of backend technologies and Python frameworks to build
             robust, scalable, and secure server-side applications.
           </p>
           <div class="chapter-content">
             <!-- SKILLS -->
-            <article class="skill" draggable="true">
+            <article class="skill">
               <h3>Backend Development</h3>
               <ul>
-                <li contenteditable="true" draggable="true" data-skill="Python">Python 3 (Asyncio, Multiprocessing)</li>
-                <li contenteditable="true" draggable="true" data-skill="FastAPI">FastAPI, Django & Flask</li>
-                <li contenteditable="true" draggable="true" data-skill="SQL">PostgreSQL, Redis & MongoDB</li>
-                <li contenteditable="true" draggable="true" data-skill="Security">Authentication & JWT Security</li>
+                <li data-skill="Python">Python 3 (Asyncio, Multiprocessing)</li>
+                <li data-skill="FastAPI">FastAPI, Django & Flask</li>
+                <li data-skill="SQL">PostgreSQL, Redis & MongoDB</li>
+                <li data-skill="Security">Authentication & JWT Security</li>
               </ul>
             </article>
-            <article class="skill" draggable="true">
+            <article class="skill">
               <!-- FRAMEWORKS AND LIBRARIES-->
               <h3>Architecture & DevOps</h3>
               <ul>
@@ -138,8 +141,8 @@
                 <li>Serverless Functions (AWS Lambda / GCP)</li>
               </ul>
             </article>
-            <article class="skill" draggable="true">
-              <h3 contenteditable="true">Tools & Workflows</h3>
+            <article class="skill">
+              <h3>Tools & Workflows</h3>
               <!-- TOOLS FOR WORK -->
               <ul>
                 <li><abbr title="Global Information Tracker">Git</abbr> & Github</li>
@@ -157,18 +160,18 @@
             Showcasing scalable backend architectures, high-performance APIs, and complex system integrations.
           </p>
           <div class="chapter-content">
-            <article class="project" draggable="true">
+            <article class="project">
               <!-- PROJECT -->
               <my-project-card>
-              <h3 contenteditable="true">Distributed Task Queue</h3>
+              <h3>Distributed Task Queue</h3>
               <!-- PROJECT DESCRIPTION -->
               <details>
                 <summary>What is included in this project?</summary>
-                  <p contenteditable="true">
+                  <p>
                     Designed a high-throughput background processing system using Python, Celery, and Redis to handle millions of asynchronous tasks.
                   </p>
               </details>
-              <a href="" target="_blank" rel="noopener"> View Project </a>
+              <a href="" target="_blank" rel="noopener noreferrer"> View Project </a>
               <p>
                 Project update : <del>Old Design</del>
                 <ins>New Design with animations</ins>
@@ -181,7 +184,7 @@
               </my-project-card>
             </article>
             <!-- PROJECT -->
-            <article class="project" draggable="true">
+            <article class="project">
               <!-- PROJECT HEADING -->
 <my-project-card>
               <h3>Real-time Analytics API</h3>
@@ -193,7 +196,7 @@
               </p>
               </details>
               <!-- VIEW PROJECT-->
-              <a href="" target="_blank" rel="noopener"> View Project </a>
+              <a href="" target="_blank" rel="noopener noreferrer"> View Project </a>
               <p>
                 Project duration : <time datetime="P5D">5 days</time>
               </p>
@@ -202,7 +205,7 @@
 </my-project-card>
             </article>
             <!-- PROJECT -->
-            <article class="project" draggable="true">
+            <article class="project">
               <!-- PROJECT HEADING -->
               <my-project-card>
               <h3>Microservices Gateway</h3>
@@ -214,7 +217,7 @@
               </p>
               </details>
               <!-- VIEW PROJECT-->
-              <a href="" target="_blank" rel="noopener"> View Project </a>
+              <a href="" target="_blank" rel="noopener noreferrer"> View Project </a>
               <p>
                 Project duration : <time datetime="P5D">5 days</time>
               </p>
@@ -244,7 +247,7 @@
             <cite> - Tayyab Nasir</cite>
             </blockquote>
             <!-- CORE PRINCIPLES -->
-            <article class="principle" draggable="true">
+            <article class="principle">
               <h3>Core Principles</h3>
               <ul>
                 <li><dfn>Scalability & Load Balancing</dfn></li>
@@ -258,12 +261,12 @@
         </section>
       </main>
       <!-- ASIDE SECTION -->
-      <aside class="portfolio-aside" data-component="highlights" tabindex="0" draggable='true'>
+      <aside class="portfolio-aside" data-component="highlights" tabindex="0">
         <h2>Highlights & Quick Info</h2>
         <div class="availability" hidden>
           <!-- AVAILABILITY -->
           <h3>Availability</h3>
-          <p contenteditable="true" hidden> Currently open for freelance projects and collaborations.</p>
+          <p hidden> Currently open for freelance projects and collaborations.</p>
         </div>
         <!-- HIGHLIGHTS -->
         <div class="highlights">
@@ -330,19 +333,19 @@
           <div class="social-links">
             <a
               href="#"target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               >Github</a
             >
             <a
               href="#"
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               >LinkedIn</a
             >
             <a
               href="#"
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               >X</a
             >
           </div>
