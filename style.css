@@ -480,31 +480,27 @@ footer {
   transform: scale(0.95);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
-#btn2 {
+/* Shared base for foreground action buttons */
+#btn2,
+.magnetic {
   padding: 0.8rem 2rem;
   border: none;
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  line-height: 1;
+}
+#btn2 {
   font-size: 0.95rem;
   font-weight: 600;
   font-family: var(--semi-bold);
   letter-spacing: 0.04em;
-  line-height: 1;
 }
-
 .magnetic {
   background: var(--neutral-color);
   color: var(--text-color);
-  transition: transform 0.2s ease;
-  cursor: pointer;
-  padding: 0.8rem 2rem;
-  border: none;
-  cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
   font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: 0.035em;
-  line-height: 1;
 }
 /* Add class "neon-flicker" to h2 elements */
 .neon-flicker {
